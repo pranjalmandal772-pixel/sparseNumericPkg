@@ -1,0 +1,20 @@
+Package: sparseNumericPkg
+Title: Sparse Numeric Vectors for Efficient Arithmetic
+Version: 0.0.1
+Authors@R: 
+    person("Pranjal", "Mandal", 
+           email = "pm33585@my.utexas.edu", 
+           role = c("aut", "cre"))
+Description: Provides an S4 class 'sparse_numeric' for efficiently storing
+    and manipulating numeric vectors with many zeros. Includes methods for
+    basic arithmetic, inner products, and utilities like mean(), norm(),
+    and standardize() that operate on the sparse representation.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Imports: 
+    methods
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
