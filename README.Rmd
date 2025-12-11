@@ -12,41 +12,44 @@ knitr::opts_chunk$set(
   out.width = "100%"
 )
 ```
-sparseNumericPkg
+
+# sparseNumericPkg
 
 <!-- badges: start -->
-
 [![R-CMD-check](https://github.com/pranjalmandal772-pixel/sparseNumericPkg/actions/workflows/r.yml/badge.svg)](https://github.com/pranjalmandal772-pixel/sparseNumericPkg/actions/workflows/r.yml)
-
 <!-- badges: end -->
 
-The goal of sparseNumericPkg is to provide an S4 class sparse_numeric for efficiently storing and manipulating numeric vectors with many zeros. The package supports basic arithmetic on sparse vectors, inner products, and utilities like mean(), norm(), and standardize() that work directly on the sparse representation.
+`sparseNumericPkg` provides an S4 class `sparse_numeric` for efficiently storing and manipulating numeric vectors with many zeros.  
+It includes sparse arithmetic, inner products, and utilities such as `mean()`, `norm()`, and `standardize()` that operate directly on sparse vectors.
 
-Installation
+## Installation
 
 You can install the development version of sparseNumericPkg like so:
 
 ```r
 # install.packages("devtools")
 devtools::install_github("pranjalmandal772-pixel/sparseNumericPkg")
+```
 
-Example
+## Example
 
 Here is a simple example using your package:
 
-```r library(sparseNumericPkg)
+```r
+library(sparseNumericPkg)
 
 x <- c(0, 3, 0, 5, 0)
 
-convert to sparse
-
+# convert to sparse
 sx <- as(x, "sparse_numeric")
 
-compute mean and norm
+# compute mean and norm
+mean(sx)
+norm(sx)
 
-mean(sx) norm(sx)
+# standardize the sparse vector
+sz <- standardize(sx)
 
-standardize
-
-sz <- standardize(sx) as(sz, "numeric")
-
+# convert back to dense to view standardized values
+as(sz, "numeric")
+```
