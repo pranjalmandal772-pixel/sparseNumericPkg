@@ -12,43 +12,41 @@ knitr::opts_chunk$set(
   out.width = "100%"
 )
 ```
-
-# sparseNumericPkg
+sparseNumericPkg
 
 <!-- badges: start -->
+
+[![R-CMD-check](https://github.com/pranjalmandal772-pixel/sparseNumericPkg/actions/workflows/r.yml/badge.svg)](https://github.com/pranjalmandal772-pixel/sparseNumericPkg/actions/workflows/r.yml)
+
 <!-- badges: end -->
 
-The goal of sparseNumericPkg is to ...
+The goal of sparseNumericPkg is to provide an S4 class sparse_numeric for efficiently storing and manipulating numeric vectors with many zeros. The package supports basic arithmetic on sparse vectors, inner products, and utilities like mean(), norm(), and standardize() that work directly on the sparse representation.
 
-## Installation
+Installation
 
 You can install the development version of sparseNumericPkg like so:
 
-``` r
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
-```
+```r
+# install.packages("devtools")
+devtools::install_github("pranjalmandal772-pixel/sparseNumericPkg")
 
-## Example
+Example
 
-This is a basic example which shows you how to solve a common problem:
+Here is a simple example using your package:
 
-```{r example}
-library(sparseNumericPkg)
-## basic example code
-```
+```r library(sparseNumericPkg)
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
+x <- c(0, 3, 0, 5, 0)
 
-```{r cars}
-summary(cars)
-```
+convert to sparse
 
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
+sx <- as(x, "sparse_numeric")
 
-You can also embed plots, for example:
+compute mean and norm
 
-```{r pressure, echo = FALSE}
-plot(pressure)
-```
+mean(sx) norm(sx)
 
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
+standardize
+
+sz <- standardize(sx) as(sz, "numeric")
+
